@@ -17,7 +17,12 @@ const ItemCount = ({ stock = 10, initial = 1, onAdd }) => {
   };
 
   return (
-    <div style={{ marginTop: "10px" }}>
+
+    <>
+    {
+    stock > 0 
+    
+    ?    <div style={{ marginTop: "10px" }}>
       <div style={{ display: "flex", gap: "10px", marginBottom: "10px" }}>
         <Button variant="secondary" onClick={decrementar}>-</Button>
         <span style={{ fontSize: "18px" }}>{count}</span>
@@ -28,6 +33,14 @@ const ItemCount = ({ stock = 10, initial = 1, onAdd }) => {
         Agregar al carrito
       </Button>
     </div>
+
+    : <p>Producto sin stock</p>
+
+
+    }
+
+    </>
+
   );
 };
 

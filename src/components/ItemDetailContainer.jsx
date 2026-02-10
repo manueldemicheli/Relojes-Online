@@ -15,7 +15,7 @@ const ItemDetailContainer = () => {
   const [cargando, setCargando] = useState(true);
   const [invalid, setInvalid] = useState(null);
 
-//Firebase
+
 
 useEffect(() => {
   const docRef = doc(db, "productos", itemId);
@@ -30,20 +30,14 @@ useEffect(() => {
       } else {
         setInvalid(true);
       }
-    }) // ← ESTA es la llave que te faltaba
+    }) 
     .catch(err => console.log(err))
     .finally(() => setCargando(false));
 
 }, [itemId]);
 
 
-//Promesa  
-//  useEffect(() => {
-//    getProductById(itemId)
-//      .then(res => setProducto(res))
-//      .catch(err => console.log(err))
-//      .finally(() => setCargando(false));
-//  }, [itemId]);
+
 
 if (invalid) {
   return (

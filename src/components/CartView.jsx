@@ -1,9 +1,26 @@
 import { useContext } from "react";
 import { CartContext } from "../context/CartContext";
 import { Link } from "react-router-dom";
+import Swal from "sweetalert2";
+
 
 const CartView = () => {
 const {cart, removeItem, clear, total} = useContext(CartContext)
+const preConfirm =() => {
+  Swal.fire ({
+    icon: "question",
+    title: "¿Estás seguro de vaciar el carrito?",
+    showDenyButton: true,
+    confirmButtonText: "Sí, vaciar",
+    denyButtonText: "No, mantener"
+  }).then((result) => {
+    if (result.isConfirmed) {
+      clear()
+      Swal.fire("Carrito vaciado", "", "success")
+    } else if (result.isDenied) {
+      Swal.fire("Carrito mantenido", "", "info")
+  }})
+}
 
   return (
     <div>
@@ -31,7 +48,7 @@ const {cart, removeItem, clear, total} = useContext(CartContext)
 
        <div style ={{display: "flex", justifyContent: "space-between", alignItems: "center", width: "100%", padding: "2rem"}}>
         <Link to="/checkout" className="btn btn-success">Finalizar Compra</Link>
-        <button className="btn btn-danger" onClick={clear}>Vaciar Carrito</button>
+        <button className="btn btn-danger" onClick={preConfirm}>Vaciar Carrito</button>
 
        </div>
 

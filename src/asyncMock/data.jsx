@@ -1,14 +1,14 @@
 export const products = [
 
-//{
-//  id: 1,
-//  name: 'Reloj Citizen Analógico Eco Drive Hombre Promaster',
-//    description:'Reloj Citizen Promaster para hombre con tecnología Eco-Drive, caja y malla de acero inoxidable y resistencia al agua hasta 200 m.',
-//    stock: 20,
-//    price: 1800000,
-//    category: 'hombre',
-//    img: '/Citizen-Hombre-Promaster.webp',
-//  },
+{
+ id: 1,
+  name: 'Reloj Citizen Analógico Eco Drive Hombre Promaster',
+  description:'Reloj Citizen Promaster para hombre con tecnología Eco-Drive, caja y malla de acero inoxidable y resistencia al agua hasta 200 m.',
+  stock: 20,
+  price: 1800000,
+  category: 'hombre',
+  img: '/Citizen-Hombre-Promaster.webp',
+},
   {
     
     name: 'Reloj Citizen Cronógrafo Quartz Hombre',

@@ -1,77 +1,75 @@
-import { createContext, useState } from "react";
-import { SiQuicktype } from "react-icons/si";
+import { createContext, useEffect, useState } from "react";
 
-// Crear conexto
+export const CartContext = createContext();
 
-export const CartContext = createContext()
+const LocalStorageCart = JSON.parse(localStorage.getItem("cart")) || [];
 
-// Crear el proveedor
+export const CartProvider = ({ children }) => {
 
-export const CartProvider = ({children}) => {
-const [cart, setCart] = useState([])
+  const [cart, setCart] = useState(LocalStorageCart);
 
-        //Funciones (herramientas)
+  useEffect(() => {
+    localStorage.setItem("cart", JSON.stringify(cart));
+  }, [cart]);
 
-const addItem = (item, qty) => {
+  const addItem = (item, qty) => {
 
-    //console.log(item, qty)
-    //console.log ({...item, qty})
+    if (isInCart(item.id)) {
 
-    if(isInCart(item.id)){
-        //ya existe, modificar cantidades.
-        setCart (
-            cart.map((prod) => {
-            if(prod.id === item.id) {
-                return {...prod, quantity: prod.quantity + qty}
-            } else {
-                return prod
-            }
-            })
+      setCart(
+        cart.map((prod) =>
+          prod.id === item.id
+            ? { ...prod, quantity: prod.quantity + qty }
+            : prod
         )
-    }else{
-            //no existe, agregar al carrito.
+      );
 
-        setCart([...cart, {...item, quantity:qty}])
+    } else {
+
+      setCart([...cart, { ...item, quantity: qty }]);
+
     }
+  };
 
-}
+  const clear = () => {
+    setCart([]);
+  };
 
-const clear = () => {
+  const removeItem = (id) => {
+    setCart(cart.filter(prod => prod.id !== id));
+  };
 
-    setCart([])
+  const isInCart = (id) => {
+    return cart.some(prod => prod.id === id);
+  };
 
-}   
+  const total = () => {
+    return cart.reduce((acc, prod) => acc + (prod.price * prod.quantity), 0);
+  };
 
-const removeItem = (id) => {
+  const cartQuantity = () => {
+    return cart.reduce((acc, prod) => acc + prod.quantity, 0);
+  };
 
-    setCart(cart.filter(prod => prod.id !== id))
+  const itemQuantity = (id) => {
+    const product = cart.find(prod => prod.id === id);
+    return product ? product.quantity : 0;
+  };
 
-}
-
-const isInCart = (id) => {
-
-    return cart.some(prod => prod.id === id)     
-    
-}
-
-const total = () => {
-
-    return cart.reduce ((acc, prod) => acc + (prod.price * prod.quantity), 0)
-
-
-}
-
-const cartQuantity = () => {
-
-    return cart.reduce((acc, prod) => acc += prod.quantity, 0)
-
-
-}
-
-    return (
-        <CartContext.Provider value={{cart, addItem, clear, removeItem, isInCart, total, cartQuantity}}>
-            {children}
-        </CartContext.Provider>
-    )
-}       
-
+  return (
+    <CartContext.Provider
+      value={{
+        cart,
+        addItem,
+        clear,
+        removeItem,
+        isInCart,
+        total,
+        cartQuantity,
+        itemQuantity
+      }}
+    >
+      {children}
+    </CartContext.Provider>
+  );
+};

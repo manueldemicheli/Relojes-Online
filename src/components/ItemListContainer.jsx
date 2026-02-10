@@ -18,23 +18,21 @@ const ItemListContainer = ({ mensaje }) => {
 useEffect(() => {
   setLoading(true);
 
-  //Conectar a nuestra coleccion de firebase
+  
   const prodCollection = categoryId ? query (collection (db, "productos"), where ("category", "==", categoryId)) : collection(db, "productos");
 
-  //Pedir los documentos de firebase
+  
   getDocs(prodCollection)
-    .then((res) => { //Tratamos la promesa
-      console.log(res);
-      console.log(res.docs);
+    .then((res) => { 
 
-      //Limpiar y obtener los datos
+     
       const list = res.docs.map((doc) => {
         return {
           id: doc.id,
           ...doc.data()
         };
       });
-      console.log(list);
+      
       setData(list);
     })
     .catch(err => console.log(err))
@@ -43,22 +41,6 @@ useEffect(() => {
 }, [categoryId]);
 
 
-//PROMESA
-
-//  useEffect(() => {
-//    setLoading(true);
-
-//    getProducts()
-//      .then(res => {
-//        if (categoryId) {
-//          setData(res.filter(prod => prod.category === categoryId));
-//        } else {
-//          setData(res);
-//        }
-//      })
-//      .catch(err => console.log(err))
-//      .finally(() => setLoading(false));
-//  }, [categoryId]);
 
 
   return (
