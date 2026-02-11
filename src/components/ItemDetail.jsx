@@ -19,32 +19,45 @@ const onAdd = (cantidad) => {
   console.log(`Agregaste ${cantidad} del producto ${producto.name} al carrito`)
   addItem(producto, cantidad)
   setPurchase(true)
-  Swal.fire({
-    position: 'top-end', 
-    icon: 'success',
-    title: 'Producto agregado al carrito',
-    text: `Agregaste ${cantidad} del producto ${producto.name} al carrito`, 
-    showCancelButton: false,
-    showConfirmButton: false,
-    timer: 1500 
-
-  })
+Swal.fire({
+  position: 'center',  // ahora centrado
+  icon: 'success',
+  title: 'Producto agregado al carrito',
+  text: `Agregaste ${cantidad} del producto ${producto.name} al carrito`, 
+  showCancelButton: false,
+  showConfirmButton: false,
+  timer: 1500,
+  customClass: {
+    popup: 'mi-swal-popup',   
+    title: 'mi-swal-title'    
+  }
+})
 }
 
 
-  return (
-    <Card style={{ width: '18rem' }}>
-      <Card.Img variant="top" src={producto.img} />
-      <Card.Body>
-        <Card.Title>{producto.name}</Card.Title>
-        <Card.Text>{producto.description}</Card.Text>
-        <Card.Text>Precio: ${producto.price},00</Card.Text>
-        <Card.Text>Stock disponible: <strong>{stockActual}</strong></Card.Text>
-        
-        {purchase ? <Link className = "btn btn-dark " to= "/cart"> Ir al carrito </Link> : <ItemCount stock={stockActual} initial={1} onAdd={onAdd} />}
-      </Card.Body>
-    </Card>
-  );
+return (
+  <Card style={{ width: '18rem', backgroundColor: '#f0f0f0' }}> 
+    <Card.Img variant="top" src={producto.img} />
+    <Card.Body style={{ backgroundColor: '#e0e0e0' }}> 
+      <Card.Title>{producto.name}</Card.Title>
+      <Card.Text>{producto.description}</Card.Text>
+      <Card.Text>Precio: ${producto.price},00</Card.Text>
+      <Card.Text>Stock disponible: <strong>{stockActual}</strong></Card.Text>
+
+      {purchase ? (
+        <Link 
+          to="/cart" 
+          className="btn" 
+          style={{ backgroundColor: '#7BAFD4', border: 'none', color: 'white' }}
+        >
+          Ir al carrito
+        </Link>
+      ) : (
+        <ItemCount stock={stockActual} initial={1} onAdd={onAdd} />
+      )}
+    </Card.Body>
+  </Card>
+);
 };
 
 export default ItemDetail;

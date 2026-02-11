@@ -29,9 +29,12 @@ const ItemCount = ({ stock = 10, initial = 1, onAdd }) => {
         <Button variant="secondary" onClick={incrementar}>+</Button>
       </div>
 
-      <Button variant="success" onClick={() => onAdd(count)}>
-        Agregar al carrito
-      </Button>
+<Button 
+  onClick={() => onAdd(count)}
+  style={{ backgroundColor: '#7BAFD4', border: 'none', color: 'white' }}
+>
+  Agregar al carrito
+</Button>
     </div>
 
     : <p>Producto sin stock</p>

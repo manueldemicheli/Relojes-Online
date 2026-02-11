@@ -8,7 +8,7 @@ import { NavLink } from 'react-bootstrap';
 
 function NavBarComponent() {
   return (
-    <Navbar expand="lg" className="bg-body-tertiary">
+<Navbar expand="lg" className="my-navbar">
       <Container>
         <Navbar.Brand as={Link} to="/">
           <img

@@ -5,19 +5,13 @@ import EmptyCart from "./EmptyCart";
 
 const CartContainer = () => {
 
-const {cart} = useContext(CartContext)
+const { cart } = useContext(CartContext);
 
-
-  return (
-    <>
-     {
-
-        cart.length 
-        ? <CartView />
-        : <EmptyCart />
-     }   
-    </>
-  );
+return (
+  <div className="main-container">
+    {cart.length ? <CartView /> : <EmptyCart />}
+  </div>
+);
 };
 
 export default CartContainer;

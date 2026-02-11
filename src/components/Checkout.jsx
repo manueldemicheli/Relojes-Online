@@ -41,6 +41,7 @@ const CheckOut = () => {
   }
 
   return (
+     <div className="main-container">
     <>
       {
         orderId ? (
@@ -90,6 +91,7 @@ const CheckOut = () => {
         )
       }
     </>
+    </div>
   );
 };
 
